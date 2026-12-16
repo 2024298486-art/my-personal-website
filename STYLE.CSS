@@ -1,0 +1,1539 @@
+
+/* =================================
+   GENERAL SETTINGS
+================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background-color: #F7F1E9;
+}
+
+
+/* =================================
+   NAVIGATION BAR
+================================= */
+
+.navbar {
+    background-color: #F7F1E9;
+    padding: 25px 4%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #E8C9CE;
+}
+
+.logo {
+    color: #642B3B;
+    font-size: 17px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.navbar ul {
+    list-style-type: none;
+    display: flex;
+    align-items: center;
+    gap: 35px;
+    margin: 0;
+    padding: 0;
+}
+
+.navbar ul li a {
+    color: #9A6571;
+    text-decoration: none;
+    font-size: 13px;
+    letter-spacing: 2px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.navbar ul li a:hover {
+    color: #3E1825;
+}
+
+
+/* =================================
+   HOMEPAGE SECTION
+================================= */
+
+.home {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 65px 10%;
+    min-height: 65vh;
+
+    background-color: #F7F1E9;
+
+    background-image:
+    radial-gradient(#E8C9CE 1px, transparent 1px);
+
+    background-size: 25px 25px;
+}
+
+
+/* =================================
+   INTRODUCTION TEXT
+================================= */
+
+.home-text {
+    width: 55%;
+}
+
+.welcome {
+    color: #9A6571;
+    letter-spacing: 3px;
+    font-size: 13px;
+}
+
+.home-text h1 {
+    color: #642B3B;
+    font-size: 46px;
+    line-height: 1.2;
+}
+
+.home-text h3 {
+    color: #9A6571;
+    letter-spacing: 2px;
+}
+
+.description {
+    color: #786D6E;
+    line-height: 1.8;
+    max-width: 450px;
+}
+
+
+/* =================================
+   EXPLORE MORE BUTTON
+================================= */
+
+.button {
+    display: inline-block;
+    background-color: #642B3B;
+    color: #FFFFFF;
+    padding: 13px 27px;
+    text-decoration: none;
+    margin-top: 15px;
+    border-radius: 25px;
+    letter-spacing: 1px;
+    font-size: 13px;
+    transition: 0.3s;
+}
+
+.button:hover {
+    background-color: #3E1825;
+}
+
+
+/* =================================
+   PERSONAL PICTURE FRAME
+================================= */
+
+.home-picture {
+    width: 36%;
+    max-width: 400px;
+    height: 480px;
+    padding: 14px;
+
+    background: linear-gradient(
+        145deg,
+        #F3DDE0,
+        #E8C9CE,
+        #F7E9E8
+    );
+
+    border: 2px solid #9A6571;
+    border-radius: 25px;
+
+    box-shadow:
+        0 12px 30px rgba(100, 43, 59, 0.15),
+        0 0 0 6px #F7F1E9,
+        0 0 0 8px #E8C9CE;
+
+    position: relative;
+    overflow: hidden;
+}
+
+
+/* DECORATIVE HEART */
+
+.home-picture::before {
+    content: "♡";
+    position: absolute;
+    top: 12px;
+    right: 15px;
+    z-index: 5;
+
+    font-size: 32px;
+    color: #642B3B;
+}
+
+
+/* DECORATIVE SPARKLE */
+
+.home-picture::after {
+    content: "✧";
+    position: absolute;
+    bottom: 8px;
+    left: 15px;
+    z-index: 5;
+
+    font-size: 35px;
+    color: #9A6571;
+}
+
+
+/* ORIGINAL G1 PHOTOGRAPH */
+
+.home-picture img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+
+    background-color: #FFFFFF;
+
+    border: 3px solid #FFFFFF;
+    border-radius: 15px;
+
+    display: block;
+
+    transform: scale(1.65);
+}
+
+
+/* =================================
+   BACKGROUND MUSIC
+================================= */
+
+.music {
+    margin-top: 25px;
+}
+
+.music p {
+    font-size: 13px;
+    color: #642B3B;
+}
+
+audio {
+    width: 250px;
+    max-width: 100%;
+}
+
+
+/* =================================
+   FOOTER
+================================= */
+
+.footer {
+    background-color: #642B3B;
+    color: #FFFFFF;
+    text-align: center;
+    padding: 15px;
+    font-size: 12px;
+}
+
+
+/* =================================
+   MOBILE VIEW
+================================= */
+
+@media screen and (max-width: 768px) {
+
+    .navbar {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .navbar ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .home {
+        flex-direction: column;
+        text-align: center;
+        padding: 45px 7%;
+    }
+
+    .home-text {
+        width: 100%;
+    }
+
+    .home-text h1 {
+        font-size: 34px;
+    }
+
+    .home-picture {
+        width: 75%;
+        max-width: 350px;
+        height: 420px;
+        margin-top: 35px;
+    }
+
+    .home-picture img {
+        transform: scale(1.45);
+    }
+
+}
+
+
+/* =========================================
+   ABOUT ME PAGE
+========================================= */
+
+.about-page {
+    background-color: #fffaf5;
+    color: #4a2630;
+    margin: 0;
+}
+
+
+/* NAVIGATION BAR */
+
+.about-page .navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 6%;
+    background-color: #fffaf5;
+    position: relative;
+    z-index: 10;
+}
+
+.about-page .logo {
+    color: #702b40;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.about-page nav ul {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.about-page nav ul li a {
+    text-decoration: none;
+    color: #702b40;
+    font-size: 13px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.about-page nav ul li a:hover,
+.about-page nav ul li a.active {
+    color: #b16b7d;
+}
+
+
+/* ABOUT BANNER */
+
+.about-banner {
+    text-align: center;
+    padding: 75px 20px;
+    background: linear-gradient(135deg, #f3e2df, #fff7f0);
+}
+
+.about-small-title {
+    color: #8b4354;
+    letter-spacing: 4px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.about-banner h1 {
+    font-size: 42px;
+    margin: 15px 0;
+    color: #6e263b;
+}
+
+.about-banner p:last-child {
+    color: #795c60;
+}
+
+
+/* SECTION HEADINGS */
+
+.about-section-heading {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.about-section-heading h2 {
+    font-size: 30px;
+    color: #702b40;
+    margin: 10px 0;
+}
+
+.about-label {
+    color: #a05c6d;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.about-heading-description {
+    color: #806a6a;
+}
+
+
+/* INTRODUCTION */
+
+.about-intro {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 65px;
+    max-width: 1100px;
+    margin: auto;
+    padding: 75px 40px;
+}
+
+.about-main-photo {
+    width: 350px;
+    height: 420px;
+    flex-shrink: 0;
+    overflow: hidden;
+    border-radius: 180px 180px 20px 20px;
+    border: 8px solid white;
+    box-shadow: 0 8px 25px rgba(91, 40, 54, 0.15);
+}
+
+.about-main-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.about-intro-text {
+    max-width: 520px;
+}
+
+.about-intro-text h2 {
+    font-size: 35px;
+    color: #702b40;
+    margin: 12px 0 20px;
+}
+
+.about-intro-text p {
+    line-height: 1.9;
+    color: #725d60;
+    font-size: 15px;
+}
+
+
+/* PERSONAL INFORMATION */
+
+.about-details {
+    background-color: #f5e9e5;
+    padding: 75px 8%;
+}
+
+.about-info-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    max-width: 1050px;
+    margin: auto;
+}
+
+.about-info-card {
+    background-color: #fffdfb;
+    text-align: center;
+    padding: 30px 20px;
+    border-radius: 15px;
+    box-shadow: 0 5px 18px rgba(91, 40, 54, 0.06);
+    transition: 0.3s;
+}
+
+.about-info-card:hover {
+    transform: translateY(-5px);
+}
+
+.about-info-card span {
+    color: #9a5367;
+    font-size: 25px;
+}
+
+.about-info-card h3 {
+    color: #702b40;
+    margin: 12px 0;
+}
+
+.about-info-card p {
+    color: #806a6a;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+
+/* FAVOURITE THINGS */
+
+.about-favourites {
+    padding: 75px 8%;
+}
+
+.favourite-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+    max-width: 1100px;
+    margin: auto;
+}
+
+.favourite-card {
+    background-color: white;
+    text-align: center;
+    padding: 18px;
+    border-radius: 15px;
+    box-shadow: 0 5px 18px rgba(91, 40, 54, 0.08);
+    overflow: hidden;
+}
+
+.favourite-card img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.favourite-card h3 {
+    color: #702b40;
+    margin: 18px 0 8px;
+}
+
+.favourite-card p {
+    color: #806a6a;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.favourite-colour {
+    width: 100%;
+    height: 190px;
+    background-color: #702b40;
+    border-radius: 10px;
+}
+
+.favourite-music {
+    height: 190px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #f2e1df;
+    color: #702b40;
+    font-size: 85px;
+    border-radius: 10px;
+}
+
+
+/* DREAMS AND VALUES */
+
+.about-dreams {
+    background-color: #f5e9e5;
+    padding: 75px 8%;
+}
+
+.dreams-content {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    max-width: 950px;
+    margin: auto;
+}
+
+.dreams-card {
+    background-color: white;
+    padding: 30px;
+    border-radius: 15px;
+}
+
+.dreams-card h3,
+.life-lesson h3 {
+    color: #702b40;
+    margin-bottom: 15px;
+}
+
+.dreams-card p,
+.life-lesson p {
+    color: #806a6a;
+    line-height: 1.9;
+    font-size: 15px;
+}
+
+.life-lesson {
+    max-width: 950px;
+    margin: 30px auto 0;
+    padding: 35px;
+    background-color: #fffaf5;
+    border-left: 5px solid #8b4354;
+    border-radius: 10px;
+}
+
+
+/* BIBLE VERSE */
+
+.about-verse {
+    text-align: center;
+    padding: 75px 25px;
+    background-color: #702b40;
+    color: white;
+}
+
+.about-verse .about-label {
+    color: #e8c4cc;
+}
+
+.about-verse h2 {
+    font-family: Georgia, serif;
+    font-size: 30px;
+    font-weight: normal;
+    line-height: 1.5;
+    margin: 20px auto;
+    max-width: 750px;
+}
+
+.verse-reference {
+    font-weight: bold;
+    color: #f1d8dc;
+}
+
+.verse-description {
+    color: #f5e7e9;
+    margin-top: 15px;
+    line-height: 1.7;
+}
+
+
+/* FOOTER */
+
+.about-page .footer {
+    text-align: center;
+    padding: 25px;
+    background-color: #f5e9e5;
+    color: #702b40;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 900px) {
+
+    .about-page .navbar {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .about-page nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .about-intro {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .about-info-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .favourite-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .about-banner h1 {
+        font-size: 32px;
+    }
+
+    .about-main-photo {
+        width: 270px;
+        height: 340px;
+    }
+
+    .about-intro {
+        padding: 50px 20px;
+        gap: 35px;
+    }
+
+    .about-intro-text h2 {
+        font-size: 28px;
+    }
+
+    .about-info-grid,
+    .favourite-grid,
+    .dreams-content {
+        grid-template-columns: 1fr;
+    }
+
+    .about-details,
+    .about-favourites,
+    .about-dreams {
+        padding: 55px 20px;
+    }
+
+    .about-verse h2 {
+        font-size: 24px;
+    }
+
+}
+
+
+/* =========================================
+   EDUCATION PAGE
+========================================= */
+
+.education-page {
+    background-color: #fffaf5;
+    color: #4a2630;
+    margin: 0;
+}
+
+
+/* NAVIGATION BAR */
+
+.education-page .navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 6%;
+    background-color: #fffaf5;
+    position: relative;
+    z-index: 10;
+}
+
+.education-page .logo {
+    color: #702b40;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.education-page nav ul {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.education-page nav ul li a {
+    text-decoration: none;
+    color: #702b40;
+    font-size: 13px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.education-page nav ul li a:hover,
+.education-page nav ul li a.active {
+    color: #b16b7d;
+}
+
+
+/* EDUCATION BANNER */
+
+.education-banner {
+    text-align: center;
+    padding: 75px 20px;
+    background: linear-gradient(135deg, #f3e2df, #fff7f0);
+}
+
+.edu-small-title {
+    color: #8b4354;
+    letter-spacing: 4px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.education-banner h1 {
+    font-size: 42px;
+    margin: 15px 0;
+    color: #6e263b;
+}
+
+.education-banner p:last-child {
+    color: #795c60;
+}
+
+
+/* INTRODUCTION */
+
+.education-intro {
+    padding: 65px 10%;
+    text-align: center;
+}
+
+.education-intro-text {
+    max-width: 850px;
+    margin: auto;
+}
+
+.edu-label {
+    color: #a05c6d;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.education-intro h2 {
+    color: #702b40;
+    font-size: 30px;
+    margin: 15px 0;
+}
+
+.education-intro-text p:last-child {
+    color: #725d60;
+    font-size: 15px;
+    line-height: 2;
+}
+
+
+/* EDUCATION MUSIC */
+
+.education-music {
+    text-align: center;
+    padding: 45px 20px 55px;
+    background-color: #f5e9e5;
+}
+
+.education-music h2 {
+    color: #702b40;
+    font-size: 28px;
+    margin: 12px 0;
+}
+
+.education-music p {
+    color: #806a6a;
+    line-height: 1.7;
+}
+
+.education-music audio {
+    width: 320px;
+    max-width: 90%;
+    margin-top: 15px;
+}
+
+.education-music .music-credit {
+    font-size: 12px;
+    color: #9a6b77;
+    margin-top: 12px;
+}
+
+
+/* TIMELINE SECTION */
+
+.education-timeline-section {
+    background-color: #fffaf5;
+    padding: 75px 8%;
+}
+
+.edu-section-heading {
+    text-align: center;
+    margin-bottom: 65px;
+}
+
+.edu-section-heading h2 {
+    color: #702b40;
+    font-size: 32px;
+    margin: 12px 0;
+}
+
+.edu-section-heading p:last-child {
+    color: #806a6a;
+}
+
+
+/* TIMELINE */
+
+.education-timeline {
+    max-width: 850px;
+    margin: auto;
+    position: relative;
+}
+
+.education-timeline::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background-color: #c58b99;
+    transform: translateX(-50%);
+}
+
+.education-item {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    margin-bottom: 55px;
+}
+
+.education-item:last-child {
+    margin-bottom: 0;
+}
+
+.education-year {
+    position: absolute;
+    left: 50%;
+    top: 30px;
+    transform: translateX(-50%);
+    z-index: 2;
+    background-color: #702b40;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 25px;
+    font-size: 13px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.education-card {
+    background-color: #fffdfb;
+    width: 75%;
+    margin-top: 65px;
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: 0 6px 20px rgba(91, 40, 54, 0.08);
+    text-align: center;
+    position: relative;
+}
+
+.edu-icon {
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 18px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #f2e1df;
+    color: #702b40;
+    font-size: 35px;
+}
+
+.edu-stage {
+    color: #a05c6d;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.education-card h3 {
+    color: #702b40;
+    font-size: 25px;
+    margin: 12px 0;
+}
+
+.edu-location {
+    color: #a16b79;
+    font-size: 14px;
+    font-style: italic;
+}
+
+.edu-description {
+    color: #725d60;
+    font-size: 14px;
+    line-height: 1.9;
+    margin: 20px 0;
+}
+
+
+/* EDUCATION PHOTOS - NO CROPPING */
+
+.edu-photo {
+    width: 100%;
+    max-width: 480px;
+    height: auto;
+    max-height: 400px;
+    object-fit: contain;
+    border-radius: 12px;
+    margin: 0 auto 22px;
+    display: block;
+}
+
+
+/* SPM RESULTS */
+
+.edu-result {
+    margin: 25px auto;
+    padding: 20px;
+    background-color: #f9efec;
+    border-radius: 12px;
+    max-width: 400px;
+}
+
+.edu-result h4 {
+    color: #702b40;
+    margin: 0 0 15px;
+}
+
+.edu-grades {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.edu-grades span {
+    background-color: #702b40;
+    color: white;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+
+/* UNIVERSITY DETAILS */
+
+.edu-course {
+    background-color: #f9efec;
+    padding: 20px;
+    border-radius: 12px;
+    margin: 22px 0;
+}
+
+.edu-course h4 {
+    color: #702b40;
+    margin: 0 0 12px;
+}
+
+.edu-course p {
+    color: #725d60;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.edu-university-details {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin: 25px 0;
+}
+
+.edu-university-details div {
+    background-color: #f5e9e5;
+    padding: 16px 10px;
+    border-radius: 10px;
+}
+
+.edu-university-details span {
+    display: block;
+    color: #806a6a;
+    font-size: 12px;
+    margin-bottom: 8px;
+}
+
+.edu-university-details strong {
+    color: #702b40;
+    font-size: 13px;
+}
+
+
+/* EDUCATION TAG */
+
+.edu-tag {
+    display: inline-block;
+    background-color: #f2e1df;
+    color: #702b40;
+    padding: 9px 18px;
+    border-radius: 25px;
+    font-size: 12px;
+    font-weight: bold;
+    margin-top: 12px;
+}
+
+
+/* CLOSING MESSAGE */
+
+.education-closing {
+    text-align: center;
+    padding: 75px 25px;
+    background-color: #f5e9e5;
+}
+
+.education-closing h2 {
+    color: #702b40;
+    font-size: 30px;
+    margin: 15px 0;
+}
+
+.education-closing p:last-child {
+    max-width: 650px;
+    margin: auto;
+    color: #806a6a;
+    line-height: 1.9;
+    font-size: 15px;
+}
+
+
+/* FOOTER */
+
+.education-page .footer {
+    text-align: center;
+    padding: 25px;
+    background-color: #fffaf5;
+    color: #702b40;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 900px) {
+
+    .education-page .navbar {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .education-page nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    .education-banner h1 {
+        font-size: 30px;
+    }
+
+    .education-intro {
+        padding: 50px 20px;
+    }
+
+    .education-timeline-section {
+        padding: 55px 15px;
+    }
+
+    .education-timeline::before {
+        left: 20px;
+    }
+
+    .education-item {
+        justify-content: flex-end;
+    }
+
+    .education-year {
+        left: 20px;
+        transform: translateX(-50%);
+    }
+
+    .education-card {
+        width: calc(100% - 55px);
+        padding: 22px 15px;
+    }
+
+    .edu-photo {
+        max-height: 350px;
+    }
+
+    .edu-university-details {
+        grid-template-columns: 1fr;
+    }
+
+    .education-closing h2 {
+        font-size: 24px;
+    }
+
+}
+
+
+/* ==================================
+   FAMILY PAGE
+================================== */
+
+.family-page {
+    background: #fffaf6;
+    padding: 80px 8%;
+    color: #713047;
+}
+
+
+/* FAMILY INTRODUCTION */
+
+.family-intro {
+    max-width: 850px;
+    margin: auto;
+    text-align: center;
+    padding: 20px 0 90px;
+}
+
+.family-subtitle {
+    color: #a66b7d;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 4px;
+    margin-bottom: 18px;
+}
+
+.family-intro h1 {
+    font-size: 46px;
+    margin-bottom: 20px;
+    color: #713047;
+}
+
+.family-intro > p:not(.family-subtitle) {
+    color: #77666a;
+    font-size: 16px;
+    line-height: 1.9;
+    max-width: 720px;
+    margin: auto;
+}
+
+.family-count {
+    margin: 35px auto 0;
+    background: #f7e9e9;
+    width: 155px;
+    padding: 18px;
+    border-radius: 20px;
+}
+
+.family-count span {
+    display: block;
+    font-size: 35px;
+    font-weight: bold;
+    color: #713047;
+}
+
+.family-count p {
+    margin-top: 5px;
+    font-size: 13px;
+    color: #85636d;
+}
+
+
+/* FLIP CARD SECTION */
+
+.family-memory-section {
+    text-align: center;
+    padding: 20px 0 90px;
+}
+
+.family-memory-section h2 {
+    font-size: 34px;
+    margin-bottom: 15px;
+}
+
+.flip-instruction {
+    color: #806e70;
+    font-size: 15px;
+    margin-bottom: 45px;
+    line-height: 1.7;
+}
+
+.family-card-container {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    flex-wrap: wrap;
+    gap: 45px;
+}
+
+
+/* FLIP CARD */
+
+.family-flip-card {
+    background: transparent;
+    border: none;
+    padding: 0;
+    width: 340px;
+    height: 450px;
+    perspective: 1200px;
+    cursor: pointer;
+    font-family: inherit;
+    text-align: center;
+}
+
+.family-flip-inner {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.8s;
+    transform-style: preserve-3d;
+}
+
+.family-flip-card.is-flipped .family-flip-inner {
+    transform: rotateY(180deg);
+}
+
+
+/* FRONT AND BACK */
+
+.family-card-front,
+.family-card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    border-radius: 24px;
+    overflow: hidden;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    box-shadow: 0 12px 35px rgba(100, 45, 65, 0.12);
+    box-sizing: border-box;
+}
+
+
+/* CARD FRONT */
+
+.family-card-front {
+    background: white;
+    padding: 15px;
+}
+
+.family-card-front img {
+    width: 100%;
+    height: 340px;
+    object-fit: contain;
+    background: #f7eeee;
+    border-radius: 15px;
+    display: block;
+}
+
+.family-card-title {
+    display: block;
+    margin-top: 18px;
+    font-size: 18px;
+    font-weight: bold;
+    color: #713047;
+}
+
+.card-hint {
+    display: block;
+    color: #a66b7d;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-top: 12px;
+}
+
+
+/* CARD BACK */
+
+.family-card-back {
+    background: linear-gradient(145deg, #f8e8e8, #fffaf6);
+    transform: rotateY(180deg);
+    padding: 35px 27px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.back-heart {
+    font-size: 35px;
+    margin-bottom: 10px;
+}
+
+.back-heading {
+    font-size: 23px;
+    font-weight: bold;
+    color: #713047;
+    margin-bottom: 18px;
+}
+
+.back-message {
+    color: #756268;
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+.back-song {
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: #a66b7d;
+    margin-bottom: 8px;
+}
+
+.back-song-title {
+    font-size: 17px;
+    font-weight: bold;
+    color: #713047;
+}
+
+.back-artist {
+    font-size: 13px;
+    color: #806e70;
+    margin-top: 5px;
+}
+
+.back-hint {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #a66b7d;
+    margin-top: 22px;
+}
+
+
+/* FAMILY APPRECIATION */
+
+.family-appreciation {
+    max-width: 850px;
+    margin: 0 auto 80px;
+    background: #f7eaea;
+    padding: 50px 55px;
+    border-radius: 25px;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+.family-appreciation h2 {
+    font-size: 29px;
+    margin-bottom: 25px;
+}
+
+.family-appreciation p {
+    font-size: 15px;
+    line-height: 1.9;
+    color: #756268;
+    margin-bottom: 18px;
+}
+
+.family-appreciation h3 {
+    margin-top: 30px;
+    color: #713047;
+    font-size: 19px;
+}
+
+
+/* BIBLE VERSE */
+
+.family-bible {
+    max-width: 850px;
+    margin: 0 auto 80px;
+    padding: 55px 35px;
+    text-align: center;
+    background: white;
+    border-radius: 25px;
+    box-shadow: 0 10px 30px rgba(100, 45, 65, 0.08);
+    box-sizing: border-box;
+}
+
+.bible-heart {
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.family-bible h2 {
+    font-size: 29px;
+    margin-bottom: 25px;
+}
+
+.bible-verse {
+    max-width: 650px;
+    margin: auto;
+    color: #80636d;
+    font-size: 19px;
+    font-style: italic;
+    line-height: 1.9;
+}
+
+.bible-reference {
+    color: #a66b7d;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-top: 22px;
+}
+
+
+/* SPECIAL MESSAGE */
+
+.family-message {
+    max-width: 850px;
+    margin: auto;
+    padding: 50px 55px;
+    text-align: center;
+    background: linear-gradient(145deg, #f5e3e5, #fff6f1);
+    border-radius: 25px;
+    box-sizing: border-box;
+}
+
+.family-message h2 {
+    font-size: 30px;
+    margin-bottom: 25px;
+}
+
+.family-message p {
+    color: #756268;
+    font-size: 15px;
+    line-height: 1.9;
+    margin-bottom: 18px;
+}
+
+.family-message h3 {
+    color: #713047;
+    margin-top: 30px;
+    font-size: 19px;
+}
+
+
+/* MOBILE RESPONSIVE */
+
+@media screen and (max-width: 768px) {
+
+    .family-page {
+        padding: 50px 5%;
+    }
+
+    .family-intro h1 {
+        font-size: 34px;
+    }
+
+    .family-memory-section h2 {
+        font-size: 27px;
+    }
+
+    .family-card-container {
+        gap: 30px;
+    }
+
+    .family-flip-card {
+        width: 100%;
+        max-width: 340px;
+        height: 450px;
+    }
+
+    .family-appreciation,
+    .family-message {
+        padding: 35px 22px;
+    }
+
+    .family-bible {
+        padding: 40px 22px;
+    }
+
+    .bible-verse {
+        font-size: 16px;
+    }
+
+}

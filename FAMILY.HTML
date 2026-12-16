@@ -1,0 +1,760 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Family | Emylynn Audrey</title>
+
+    <link rel="stylesheet" href="STYLE.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #fffaf7;
+            color: #65434b;
+            font-family: Arial, sans-serif;
+        }
+
+        .family-hero {
+            text-align: center;
+            padding: 65px 20px 35px;
+        }
+
+        .family-hero .small-title {
+            color: #a77983;
+            letter-spacing: 5px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .family-hero h1 {
+            color: #783747;
+            font-size: 38px;
+            margin: 18px 0;
+        }
+
+        .family-hero p {
+            color: #806e6e;
+            line-height: 1.8;
+        }
+
+        .family-container {
+            max-width: 1100px;
+            margin: auto;
+            padding: 20px;
+        }
+
+        .family-section {
+            background: #fff;
+            padding: 35px;
+            border-radius: 22px;
+            margin: 30px 0;
+            box-shadow: 0 8px 25px rgba(100, 60, 70, 0.07);
+        }
+
+        .family-section h2 {
+            color: #783747;
+            text-align: center;
+            margin-bottom: 22px;
+        }
+
+        .family-section p {
+            color: #746565;
+            line-height: 1.9;
+            text-align: center;
+        }
+
+        .family-facts {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 18px;
+            margin-top: 25px;
+        }
+
+        .fact-card {
+            background: #fbefed;
+            padding: 22px;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .fact-card h3 {
+            color: #783747;
+            margin-bottom: 10px;
+        }
+
+        .fact-card p {
+            margin: 0;
+            font-size: 14px;
+        }
+
+        .memory-heading {
+            text-align: center;
+            margin: 65px 0 30px;
+        }
+
+        .memory-heading h2 {
+            color: #783747;
+            font-size: 30px;
+        }
+
+        .memory-heading p {
+            color: #806e6e;
+            line-height: 1.7;
+        }
+
+        .flip-container {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 35px;
+            max-width: 850px;
+            margin: 35px auto 65px;
+        }
+
+        .flip-card {
+            min-height: 480px;
+            perspective: 1000px;
+            cursor: pointer;
+            border: none;
+            background: transparent;
+            padding: 0;
+            width: 100%;
+            color: inherit;
+            font: inherit;
+            text-align: center;
+        }
+
+        .flip-inner {
+            position: relative;
+            width: 100%;
+            min-height: 480px;
+            transition: transform 0.8s;
+            transform-style: preserve-3d;
+        }
+
+        .flip-card.flipped .flip-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flip-front,
+        .flip-back {
+            position: absolute;
+            inset: 0;
+            min-height: 480px;
+            border-radius: 23px;
+            overflow: hidden;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            box-shadow: 0 10px 30px rgba(100, 60, 70, 0.10);
+        }
+
+        .flip-front {
+            background: white;
+            padding: 20px;
+        }
+
+        .flip-front img {
+            width: 100%;
+            height: 310px;
+            object-fit: contain;
+            background: #f9eeee;
+            border-radius: 15px;
+        }
+
+        .flip-front h3 {
+            color: #783747;
+            margin: 20px 0 10px;
+        }
+
+        .flip-front .flip-hint {
+            color: #a77983;
+            font-size: 12px;
+            letter-spacing: 2px;
+        }
+
+        .flip-back {
+            background: linear-gradient(145deg, #f9e9e9, #fff8f4);
+            transform: rotateY(180deg);
+            padding: 35px 25px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .flip-back .heart {
+            font-size: 35px;
+            margin-bottom: 10px;
+        }
+
+        .flip-back h3 {
+            color: #783747;
+            font-size: 23px;
+        }
+
+        .flip-back p {
+            color: #766565;
+            line-height: 1.8;
+            font-size: 15px;
+        }
+
+        .song-box {
+            background: rgba(255,255,255,0.75);
+            padding: 18px;
+            border-radius: 15px;
+            width: 100%;
+            margin-top: 15px;
+        }
+
+        .song-box .now-playing {
+            color: #a77983;
+            font-size: 12px;
+            letter-spacing: 2px;
+        }
+
+        .song-box h4 {
+            color: #783747;
+            margin: 10px 0 5px;
+        }
+
+        .song-box p {
+            margin: 5px 0;
+            font-size: 13px;
+        }
+
+        .song-box audio {
+            width: 100%;
+            margin-top: 12px;
+        }
+
+        .close-hint {
+            color: #a77983;
+            font-size: 11px;
+            letter-spacing: 2px;
+            margin-top: 20px;
+        }
+
+        .support-section {
+            background: #f8eae7;
+            padding: 40px;
+            border-radius: 22px;
+            margin: 50px 0;
+        }
+
+        .support-section h2 {
+            color: #783747;
+            text-align: center;
+        }
+
+        .support-section p {
+            color: #746565;
+            text-align: center;
+            line-height: 1.9;
+        }
+
+        .message-section {
+            background: white;
+            padding: 40px;
+            border-radius: 22px;
+            margin: 45px 0;
+            box-shadow: 0 8px 25px rgba(100, 60, 70, 0.07);
+        }
+
+        .message-section h2 {
+            text-align: center;
+            color: #783747;
+        }
+
+        .message-section p {
+            color: #746565;
+            text-align: center;
+            line-height: 2;
+        }
+
+        .bible-verse {
+            background: #f8eae7;
+            border-left: 5px solid #783747;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            margin: 45px 0;
+        }
+
+        .bible-verse p {
+            color: #783747;
+            font-size: 18px;
+            font-style: italic;
+            line-height: 1.8;
+        }
+
+        .bible-verse h4 {
+            color: #a77983;
+            letter-spacing: 2px;
+        }
+
+        .family-footer {
+            text-align: center;
+            padding: 25px;
+            color: #a77983;
+            font-size: 13px;
+        }
+
+        @media (max-width: 700px) {
+            .flip-container {
+                grid-template-columns: 1fr;
+                max-width: 420px;
+            }
+
+            .family-section,
+            .support-section,
+            .message-section {
+                padding: 25px 20px;
+            }
+
+            .family-hero h1 {
+                font-size: 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION BAR -->
+
+    <header class="navbar">
+
+        <div class="logo">MY LITTLE WORLD ♡</div>
+
+        <nav>
+            <ul>
+                <li><a href="HOME.html">HOME</a></li>
+                <li><a href="ABOUT.html">ABOUT ME</a></li>
+                <li><a href="EDUCATION.html">EDUCATION</a></li>
+                <li><a href="FAMILY.html" class="active">FAMILY</a></li>
+                <li><a href="CONTACT.html">CONTACT</a></li>
+            </ul>
+        </nav>
+
+    </header>
+
+
+    <!-- FAMILY INTRODUCTION -->
+
+    <section class="family-hero">
+
+        <p class="small-title">MY HOME, MY HAPPINESS</p>
+
+        <h1>My Family, My Heaven ♡</h1>
+
+        <p>
+            Five hearts, one home and countless memories.
+            My family will always be my greatest blessing
+            and my heaven on earth.
+        </p>
+
+    </section>
+
+
+    <main class="family-container">
+
+
+        <!-- A LITTLE ABOUT MY FAMILY -->
+
+        <section class="family-section">
+
+            <h2>A Little About My Family ♡</h2>
+
+            <p>
+                My family consists of five people: my mommy,
+                daddy, older brother, younger sister and me.
+                We may have different personalities, but the
+                love we share brings us together. To me, my
+                family is more than just the people I live with.
+                They are my safe place, my happiness and my
+                heaven on earth.
+            </p>
+
+            <div class="family-facts">
+
+                <div class="fact-card">
+                    <h3>Daddy</h3>
+                    <p>
+                        A responsible father who loves joking
+                        around but also teaches us the importance
+                        of discipline.
+                    </p>
+                </div>
+
+                <div class="fact-card">
+                    <h3>Mommy</h3>
+                    <p>
+                        A calm and easy-going person whose
+                        presence brings comfort and peace
+                        to our family.
+                    </p>
+                </div>
+
+                <div class="fact-card">
+                    <h3>Older Brother</h3>
+                    <p>
+                        Someone I look up to and feel proud of.
+                        His achievements inspire me to keep
+                        working towards my own dreams.
+                    </p>
+                </div>
+
+                <div class="fact-card">
+                    <h3>Younger Sister</h3>
+                    <p>
+                        A special part of my life who brings
+                        her own happiness, laughter and
+                        unforgettable moments into our home.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- THE PEOPLE I LOVE -->
+
+        <section class="family-section">
+
+            <h2>The People I Love Most ♡</h2>
+
+            <p>
+                My daddy is someone who can make us laugh with
+                his jokes, but he is also firm when it comes to
+                discipline. His responsible nature reminds me
+                of the importance of being strong and dependable.
+            </p>
+
+            <p>
+                My mommy has a calm and easy-going personality.
+                She brings a sense of comfort to our family and
+                makes difficult days feel a little easier.
+            </p>
+
+            <p>
+                My siblings each have their own personalities
+                that make our family special. Growing up
+                together has given us many memories, laughter
+                and experiences that I will always treasure.
+            </p>
+
+            <p>
+                They are my number one supporters and my
+                comfort people. No matter what happens,
+                knowing that they are always there for me
+                means more than words can explain.
+            </p>
+
+        </section>
+
+
+        <!-- PRECIOUS MEMORIES / FLIP CARDS -->
+
+        <section class="memory-heading">
+
+            <p class="small-title">A LITTLE PIECE OF MY HEART</p>
+
+            <h2>Moments I Treasure ♡</h2>
+
+            <p>
+                Click on each picture to reveal a special
+                message and a song dedicated to my family.
+            </p>
+
+        </section>
+
+
+        <section class="flip-container">
+
+
+            <!-- G7 CARD -->
+
+            <button class="flip-card" type="button"
+                onclick="flipCard(this, 'songG7', 'songG9')">
+
+                <div class="flip-inner">
+
+                    <div class="flip-front">
+
+                        <img src="G7.jpg" alt="My family">
+
+                        <p class="flip-hint">♡ CLICK TO FLIP ♡</p>
+
+                        <h3>My Favourite People</h3>
+
+                    </div>
+
+
+                    <div class="flip-back">
+
+                        <div class="heart">♡</div>
+
+                        <h3>Count on Me</h3>
+
+                        <p>
+                            Family is about being there for one
+                            another through every situation.
+                            Just like this song reminds us,
+                            we can always count on the people
+                            who love us. I am grateful to have
+                            a family who stands beside me
+                            through every season of life.
+                        </p>
+
+                        <div class="song-box">
+
+                            <p class="now-playing">♫ NOW PLAYING</p>
+
+                            <h4>Count on Me</h4>
+
+                            <p>Bruno Mars</p>
+
+                            <audio id="songG7" controls loop>
+                                <source src="s3.mp3" type="audio/mpeg">
+                                Your browser does not support audio.
+                            </audio>
+
+                        </div>
+
+                        <p class="close-hint">CLICK AGAIN TO CLOSE</p>
+
+                    </div>
+
+                </div>
+
+            </button>
+
+
+
+            <!-- G9 CARD -->
+
+            <button class="flip-card" type="button"
+                onclick="flipCard(this, 'songG9', 'songG7')">
+
+                <div class="flip-inner">
+
+                    <div class="flip-front">
+
+                        <img src="G9.jpg" alt="A special family memory">
+
+                        <p class="flip-hint">♡ CLICK TO FLIP ♡</p>
+
+                        <h3>Little Moments, Big Love</h3>
+
+                    </div>
+
+
+                    <div class="flip-back">
+
+                        <div class="heart">♡</div>
+
+                        <h3>For My Family</h3>
+
+                        <p>
+                            Some memories may seem simple,
+                            but they become priceless when
+                            shared with the people we love.
+                            I hope we continue creating
+                            beautiful memories together.
+                            Wherever life takes us, you
+                            will always have a special place
+                            in my heart.
+                        </p>
+
+                        <div class="song-box">
+
+                            <p class="now-playing">♫ NOW PLAYING</p>
+
+                            <h4>My NIKI Song</h4>
+
+                            <p>NIKI</p>
+
+                            <audio id="songG9" controls loop>
+                                <source src="s4.mp3" type="audio/mpeg">
+                                Your browser does not support audio.
+                            </audio>
+
+                        </div>
+
+                        <p class="close-hint">CLICK AGAIN TO CLOSE</p>
+
+                    </div>
+
+                </div>
+
+            </button>
+
+        </section>
+
+
+        <!-- OUR PRECIOUS MEMORY -->
+
+        <section class="family-section">
+
+            <h2>A Memory to Remember ♡</h2>
+
+            <p>
+                One of my favourite family memories is my
+                older brother's convocation day. It was a
+                special moment for all of us because we got
+                to celebrate his hard work, dedication and
+                achievement together. Seeing him reach
+                this milestone made me feel truly proud.
+                It reminded me that every effort and
+                sacrifice can lead to something beautiful.
+            </p>
+
+            <p>
+                Another simple activity that I enjoy is
+                watching movies together. These little
+                moments allow us to spend quality time,
+                laugh and enjoy each other's company.
+                Sometimes, the simplest moments become
+                the memories we treasure the most.
+            </p>
+
+        </section>
+
+
+        <!-- MY GREATEST SUPPORT -->
+
+        <section class="support-section">
+
+            <h2>My Greatest Support ♡</h2>
+
+            <p>
+                I appreciate how my family always tries their
+                best to provide me with what I need and make
+                me happy. Their love is shown not only through
+                the things they give me, but also through
+                their time, care and sacrifices.
+            </p>
+
+            <p>
+                Whenever I face difficulties, they are always
+                there to give me advice, comforting words and
+                encouragement. They celebrate even my
+                smallest achievements, making me feel loved
+                and appreciated.
+            </p>
+
+            <p>
+                Whenever I feel tired, discouraged or feel
+                like giving up, I remind myself that I have
+                a family who continues to cheer me on.
+                Their support gives me the strength to keep
+                going and work towards a better future.
+            </p>
+
+            <p>
+                My family means everything to me. They are
+                my greatest blessing, my safe place and
+                the people I will always carry in my heart.
+            </p>
+
+        </section>
+
+
+        <!-- SPECIAL MESSAGE -->
+
+        <section class="message-section">
+
+            <h2>A Message From My Heart ♡</h2>
+
+            <p>
+                To my dearest family, thank you for loving me,
+                supporting me and standing beside me through
+                every season of life. Thank you for believing
+                in me, even on the days when I struggle to
+                believe in myself. I may not always say it,
+                but I am truly grateful for everything you
+                have done for me. I pray that God continues
+                to bless, protect and guide our family.
+                No matter how far I go or how much life
+                changes, you will always be my home.
+                I love you endlessly.
+            </p>
+
+        </section>
+
+
+        <!-- BIBLE VERSE -->
+
+        <section class="bible-verse">
+
+            <h4>GOD'S LOVE AND BLESSINGS ♡</h4>
+
+            <p>
+                "But as for me and my household,
+                we will serve the Lord."
+            </p>
+
+            <h4>JOSHUA 24:15 (NIV)</h4>
+
+        </section>
+
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer class="family-footer">
+
+        <p>
+            © 2026 EMYLYNN AUDREY | MADE WITH LOVE ♡
+        </p>
+
+    </footer>
+
+
+    <!-- FLIP CARD AND MUSIC FUNCTION -->
+
+    <script>
+
+        function flipCard(card, currentSong, otherSong) {
+
+            const song = document.getElementById(currentSong);
+            const other = document.getElementById(otherSong);
+
+            // Stop the other song first
+            other.pause();
+            other.currentTime = 0;
+
+            // Flip the selected card
+            card.classList.toggle("flipped");
+
+            if (card.classList.contains("flipped")) {
+
+                // Play song only after the card is flipped
+                song.play().catch(function() {
+                    // User can press play if the browser blocks playback
+                });
+
+            } else {
+
+                // Stop song when card is closed
+                song.pause();
+                song.currentTime = 0;
+
+            }
+
+        }
+
+    </script>
+
+</body>
+</html>

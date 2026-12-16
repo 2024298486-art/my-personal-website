@@ -1,0 +1,581 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Contact Me | Emylynn Audrey</title>
+
+    <link rel="stylesheet" href="STYLE.css">
+
+    <style>
+
+        body {
+            background: #fffaf6;
+            color: #68434b;
+            font-family: Arial, sans-serif;
+            margin: 0;
+        }
+
+        /* NAVIGATION */
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 22px 7%;
+            background: #fffaf6;
+        }
+
+        .logo {
+            color: #743449;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .navbar ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+            padding: 0;
+        }
+
+        .navbar a {
+            text-decoration: none;
+            color: #68434b;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .navbar a:hover {
+            color: #b77989;
+        }
+
+        /* MAIN SECTION */
+
+        .contact-hero {
+            text-align: center;
+            padding: 65px 20px 35px;
+        }
+
+        .contact-hero .small-title {
+            letter-spacing: 5px;
+            font-size: 12px;
+            color: #a47782;
+            font-weight: bold;
+        }
+
+        .contact-hero h1 {
+            font-size: 38px;
+            color: #743449;
+            margin: 18px 0;
+        }
+
+        .contact-hero p {
+            color: #806c6b;
+            line-height: 1.8;
+        }
+
+        /* PROFILE PICTURE */
+
+        .contact-profile {
+            width: 250px;
+            margin: 30px auto;
+            padding: 12px;
+            background: white;
+            border-radius: 22px;
+            box-shadow: 0 10px 30px rgba(100, 55, 65, 0.10);
+        }
+
+        .contact-profile img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            object-position: center;
+            border-radius: 15px;
+            display: block;
+        }
+
+        .picture-caption {
+            text-align: center;
+            padding: 13px 5px 5px;
+            color: #743449;
+            font-weight: bold;
+        }
+
+        /* SECRET LETTER */
+
+        .letter-section {
+            text-align: center;
+            padding: 45px 20px;
+        }
+
+        .letter-section h2,
+        .pull-section h2 {
+            color: #743449;
+            font-size: 27px;
+        }
+
+        .envelope {
+            width: 280px;
+            height: 190px;
+            margin: 35px auto;
+            background: #f3dfe1;
+            border-radius: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            position: relative;
+            box-shadow: 0 10px 25px rgba(100, 55, 65, 0.12);
+            transition: 0.3s;
+        }
+
+        .envelope:hover {
+            transform: translateY(-6px);
+        }
+
+        .envelope span {
+            font-size: 55px;
+        }
+
+        .letter {
+            display: none;
+            max-width: 600px;
+            margin: 25px auto;
+            padding: 35px;
+            background: #fff0f0;
+            border-radius: 20px;
+            line-height: 1.9;
+            box-shadow: 0 10px 25px rgba(100, 55, 65, 0.10);
+            animation: appear 0.5s ease;
+        }
+
+        .letter h3 {
+            color: #743449;
+            font-size: 23px;
+        }
+
+        .letter p {
+            color: #725f60;
+        }
+
+        .letter button {
+            border: none;
+            background: #743449;
+            color: white;
+            padding: 11px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        /* PULL TO REVEAL */
+
+        .pull-section {
+            text-align: center;
+            padding: 55px 20px;
+            background: #f8eaea;
+            margin: 35px auto;
+            max-width: 850px;
+            border-radius: 25px;
+        }
+
+        .pull-section p {
+            color: #806c6b;
+            line-height: 1.8;
+        }
+
+        .pull-control {
+            width: 75%;
+            max-width: 400px;
+            margin: 25px auto;
+            accent-color: #743449;
+            cursor: pointer;
+        }
+
+        .pull-instruction {
+            color: #a47782;
+            font-size: 13px;
+            letter-spacing: 2px;
+            font-weight: bold;
+        }
+
+        .reveal-details {
+            display: none;
+            background: white;
+            padding: 25px;
+            border-radius: 18px;
+            max-width: 480px;
+            margin: 25px auto;
+            animation: appear 0.5s ease;
+        }
+
+        .reveal-details h3 {
+            color: #743449;
+        }
+
+        .reveal-details a {
+            color: #743449;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        /* QUOTE */
+
+        .quote-section {
+            text-align: center;
+            padding: 45px 20px;
+        }
+
+        .quote-section h2 {
+            color: #743449;
+        }
+
+        .quote-box {
+            max-width: 700px;
+            margin: 25px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(100, 55, 65, 0.08);
+            line-height: 1.8;
+        }
+
+        .quote-box h3 {
+            color: #743449;
+            font-style: italic;
+        }
+
+        .quote-box p {
+            color: #806c6b;
+        }
+
+        /* FOOTER */
+
+        .footer {
+            background: #743449;
+            color: white;
+            text-align: center;
+            padding: 22px;
+            margin-top: 40px;
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* MOBILE VIEW */
+
+        @media (max-width: 700px) {
+
+            .navbar {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .navbar ul {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 13px;
+            }
+
+            .contact-hero h1 {
+                font-size: 29px;
+            }
+
+            .letter {
+                padding: 25px;
+            }
+
+            .pull-section {
+                margin: 20px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION BAR -->
+
+    <header class="navbar">
+
+        <div class="logo">MY LITTLE WORLD ♡</div>
+
+        <nav>
+            <ul>
+                <li><a href="HOME.html">HOME</a></li>
+                <li><a href="ABOUT.html">ABOUT ME</a></li>
+                <li><a href="EDUCATION.html">EDUCATION</a></li>
+                <li><a href="FAMILY.html">FAMILY</a></li>
+                <li><a href="CONTACT.html">CONTACT</a></li>
+            </ul>
+        </nav>
+
+    </header>
+
+
+    <!-- CONTACT INTRODUCTION -->
+
+    <section class="contact-hero">
+
+        <p class="small-title">A LITTLE NOTE FROM ME ♡</p>
+
+        <h1>Let's Stay Connected!</h1>
+
+        <p>
+            Thank you for visiting my little world.
+            I would love to hear from you!
+            Feel free to reach out and say hello.
+        </p>
+
+        <!-- PERSONAL PICTURE -->
+
+        <div class="contact-profile">
+
+            <img src="G10.jpg" alt="Emylynn Audrey">
+
+            <div class="picture-caption">
+                With love, Emylynn ♡
+            </div>
+
+        </div>
+
+        <p>🌷 A warm hello from my little corner of the world 🐧</p>
+
+    </section>
+
+
+    <!-- SECRET LETTER -->
+
+    <section class="letter-section">
+
+        <p class="small-title">A LITTLE SECRET FOR YOU</p>
+
+        <h2>You've Got Mail! ♡</h2>
+
+        <p>
+            There is a little message waiting for you.
+            Click the envelope to open it!
+        </p>
+
+        <div class="envelope" onclick="openLetter()">
+
+            <span>💌</span>
+
+        </div>
+
+        <p class="pull-instruction">
+            CLICK THE ENVELOPE TO OPEN
+        </p>
+
+        <div class="letter" id="secretLetter">
+
+            <h3>Dear Visitor, ♡</h3>
+
+            <p>
+                Thank you for taking the time to explore my personal website.
+                This little space is a collection of my memories,
+                experiences, dreams and the people who mean the most to me.
+            </p>
+
+            <p>
+                I hope you enjoyed getting to know a little more about me.
+                Every visit and kind message is always appreciated.
+            </p>
+
+            <p>
+                Wishing you happiness, love and beautiful moments ahead!
+            </p>
+
+            <p>
+                With love,
+                <br>
+                <strong>Emylynn Audrey ♡</strong>
+            </p>
+
+            <button onclick="openLetter()">Close Letter</button>
+
+        </div>
+
+    </section>
+
+
+    <!-- PULL TO REVEAL -->
+
+    <section class="pull-section">
+
+        <p class="small-title">A LITTLE WAY TO REACH ME</p>
+
+        <h2>Pull to Reveal! 🌷</h2>
+
+        <p>
+            Curious about how to contact me?
+            Slide the little button to uncover my details!
+        </p>
+
+        <input
+            type="range"
+            min="0"
+            max="100"
+            value="0"
+            class="pull-control"
+            id="contactSlider"
+            oninput="revealContact(this.value)"
+        >
+
+        <p class="pull-instruction" id="sliderMessage">
+            ← PULL ME TO THE RIGHT →
+        </p>
+
+        <div class="reveal-details" id="contactDetails">
+
+            <h3>Here I Am! ♡</h3>
+
+            <p>
+                You can contact me through:
+            </p>
+
+            <p>
+                📧 <strong>Email</strong>
+                <br>
+                <a href="mailto:emyaudrey05@gmail.com">
+                    emyaudrey05@gmail.com
+                </a>
+            </p>
+
+            <p>
+                📱 <strong>Phone Number</strong>
+                <br>
+                017-474 3526
+            </p>
+
+            <p>
+                📷 <strong>Instagram</strong>
+                <br>
+                <a href="https://www.instagram.com/emyadryy/"
+                   target="_blank">
+                    @emyadryy
+                </a>
+            </p>
+
+            <p>
+                My preferred way of communication is through email.
+                Feel free to say hello!
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- QUOTE AND BIBLE VERSE -->
+
+    <section class="quote-section">
+
+        <p class="small-title">A LITTLE REMINDER</p>
+
+        <h2>Words to Remember ♡</h2>
+
+        <div class="quote-box">
+
+            <h3>
+                "Let all that you do be done in love."
+            </h3>
+
+            <p>1 Corinthians 16:14 (NKJV)</p>
+
+            <p>
+                May we always choose kindness, spread love
+                and appreciate the little things in life.
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- CLOSING MESSAGE -->
+
+    <section class="quote-section">
+
+        <h2>Until We Meet Again! ♡</h2>
+
+        <p>
+            Thank you for being part of my little world.
+            I hope our paths cross again.
+            Take care, stay happy and keep spreading love!
+        </p>
+
+        <p style="font-size: 25px;">
+            🌷 ♡ 🐧 ♡ 🌷
+        </p>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+
+        <p>
+            © 2026 EMYLYNN AUDREY | MADE WITH LOVE ♡
+        </p>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        function openLetter() {
+
+            var letter = document.getElementById("secretLetter");
+
+            if (letter.style.display === "block") {
+                letter.style.display = "none";
+            } else {
+                letter.style.display = "block";
+            }
+
+        }
+
+
+        function revealContact(value) {
+
+            var details = document.getElementById("contactDetails");
+            var message = document.getElementById("sliderMessage");
+
+            if (value >= 85) {
+
+                details.style.display = "block";
+                message.innerHTML = "♡ YOUR CONTACT DETAILS ARE REVEALED! ♡";
+
+            } else {
+
+                details.style.display = "none";
+                message.innerHTML = "← PULL ME TO THE RIGHT →";
+
+            }
+
+        }
+
+    </script>
+
+</body>
+</html>
